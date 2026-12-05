@@ -13,8 +13,8 @@ const numeros = [
 ]
 
 const contatos = [
-  { titulo: 'Endereço', valor: 'Rua das Flores, 123 - Centro', icone: <FaMapMarkerAlt /> },
-  { titulo: 'Telefone', valor: '(11) 4002-8922', icone: <FaPhoneAlt /> },
+  { titulo: 'Endereço', valor: 'IFNMG - Campus Pirapora, Rua Humberto Mallard, 1355 - Santos Dumont, Pirapora - MG, CEP 39274-140', icone: <FaMapMarkerAlt /> },
+  { titulo: 'Telefone', valor: '+55 38 9 9999-9999', icone: <FaPhoneAlt /> },
   { titulo: 'E-mail', valor: 'contato@educaif.edu.br', icone: <FaEnvelope /> },
   { titulo: 'Horário', valor: 'Segunda a sexta, das 8h às 17h', icone: <FaClock /> },
 ]
@@ -25,7 +25,7 @@ const redes = [
   { nome: 'Facebook', usuario: '/educaif', icone: <FaFacebookF />, cor: 'bg-secondary' },
   { nome: 'YouTube', usuario: 'EducaIF', icone: <FaYoutube />, cor: 'bg-primary' },
   { nome: 'LinkedIn', usuario: 'EducaIF', icone: <FaLinkedinIn />, cor: 'bg-secondary' },
-  { nome: 'WhatsApp', usuario: '(11) 94002-8922', icone: <FaWhatsapp />, cor: 'bg-primary' },
+  { nome: 'WhatsApp', usuario: '+55 38 9 9999-9999', icone: <FaWhatsapp />, cor: 'bg-primary' },
 ]
 
 export default function Sobre() {
