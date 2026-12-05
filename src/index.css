@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: #2b2a2a;
+  background: #ffffff;
+}
+
+/* botoes iguais ao "Botão de ação" do Figma */
+.botao {
+  @apply inline-block rounded-lg bg-texto px-6 py-3 text-center text-sm font-bold text-white hover:bg-black;
+}
+
+.botao-borda {
+  @apply inline-block rounded-lg border border-black bg-white px-6 py-3 text-center text-sm font-bold text-black hover:bg-light;
+}
+
+.campo {
+  @apply w-full border border-gray-400 bg-white px-4 py-3 text-sm outline-none focus:border-black;
+}
+
+.container-site {
+  @apply mx-auto w-full max-w-[1206px] px-4;
+}
