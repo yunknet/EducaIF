@@ -24,7 +24,7 @@ export default function Painel() {
   if (!usuario) return <Navigate to="/login" />
 
   const meus = usuario.cursos || []
-  const outros = todos.filter((c) => !meus.some((m) => m.slug === c.slug)).slice(0, 4)
+  const outros = todos.filter((c) => !meus.some((m) => m.slug === c.slug) && c.slug !== usuario?.ensina?.slug).slice(0, 4)
   const totalHoras = meus.reduce((soma, c) => soma + c.horas, 0)
   const desde = usuario.criado_em ? new Date(usuario.criado_em).toLocaleDateString('pt-BR') : ''
 
