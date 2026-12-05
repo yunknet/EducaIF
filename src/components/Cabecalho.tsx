@@ -1,0 +1,114 @@
+import { useState } from 'react'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import logo from '../assets/logo-horizontal-black.png'
+import { useUsuario } from './UsuarioContexto'
+
+const menu = [
+  { nome: 'Home', link: '/' },
+  { nome: 'Cursos', link: '/cursos' },
+  { nome: 'Sobre', link: '/sobre' },
+  { nome: 'Contato', link: '/sobre#contato' },
+]
+
+export default function Cabecalho() {
+  const [aberto, setAberto] = useState(false)
+  const { usuario, sair } = useUsuario()
+  const navegar = useNavigate()
+
+  async function fazerLogout() {
+    await sair()
+    setAberto(false)
+    navegar('/')
+  }
+
+  return (
+    <header className="sticky top-0 z-30 bg-white shadow-md">
+      <div className="container-site flex h-20 items-center justify-between">
+        <Link to="/">
+          <img src={logo} alt="EducaIF" className="h-10 md:h-12" />
+        </Link>
+
+        <nav className="hidden items-center gap-8 md:flex">
+          {menu.map((item) => (
+            <NavLink
+              key={item.nome}
+              to={item.link}
+              end
+              className={({ isActive }) => 'text-sm font-semibold ' + (isActive ? 'underline' : '')}
+            >
+              {item.nome}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="hidden items-center gap-3 md:flex">
+          {usuario ? (
+            <>
+              <Link to="/painel" className="text-sm font-semibold">
+                Olá, {usuario.nome.split(' ')[0]}
+              </Link>
+              <button onClick={fazerLogout} className="botao-borda">
+                Sair
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to="/login" className="botao-borda">
+                Entrar
+              </Link>
+              <Link to="/cadastro/aluno" className="botao">
+                Cadastre-se
+              </Link>
+            </>
+          )}
+        </div>
+
+        {/* menu do celular */}
+        <button onClick={() => setAberto(!aberto)} className="md:hidden" aria-label="Abrir menu">
+          <div className="flex h-9 w-9 flex-col justify-center gap-1.5 rounded bg-black p-2">
+            <span className="h-0.5 w-full bg-white" />
+            <span className="h-0.5 w-full bg-white" />
+            <span className="h-0.5 w-full bg-white" />
+          </div>
+        </button>
+      </div>
+
+      {aberto && (
+        <div className="fixed inset-0 top-20 z-40 md:hidden" onClick={() => setAberto(false)}>
+          <div className="ml-auto h-full w-3/4 bg-texto p-8 text-white" onClick={(e) => e.stopPropagation()}>
+            <ul className="flex list-disc flex-col gap-5 pl-5 text-xl font-bold">
+              {menu.map((item) => (
+                <li key={item.nome}>
+                  <Link to={item.link} onClick={() => setAberto(false)}>
+                    {item.nome}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-10 flex flex-col gap-3">
+              {usuario ? (
+                <>
+                  <Link to="/painel" onClick={() => setAberto(false)} className="botao-borda">
+                    Minha conta
+                  </Link>
+                  <button onClick={fazerLogout} className="botao-borda">
+                    Sair
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link to="/login" onClick={() => setAberto(false)} className="botao-borda">
+                    Entrar
+                  </Link>
+                  <Link to="/cadastro/aluno" onClick={() => setAberto(false)} className="botao-borda">
+                    Cadastre-se
+                  </Link>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
+  )
+}
