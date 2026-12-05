@@ -47,7 +47,9 @@ export default function Home() {
       {/* slider */}
       <section className="container-site py-6">
         <div className="relative flex h-64 items-center justify-center md:h-80">
-          <Imagem className="absolute inset-0 opacity-60" />
+          <div className="absolute inset-0 opacity-50">
+            <Imagem className="h-full" />
+          </div>
           <div className="relative z-10 px-12 text-center">
             <h1 className="text-2xl font-extrabold text-titulo md:text-4xl">{atual.titulo}</h1>
             <p className="mb-5 mt-2 md:text-2xl">{atual.subtitulo}</p>
