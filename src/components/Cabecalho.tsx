@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { FaUserCircle } from 'react-icons/fa'
 import logo from '../assets/logo-horizontal-color.png'
 import { useUsuario } from './UsuarioContexto'
 
@@ -14,6 +15,14 @@ export default function Cabecalho() {
   const [aberto, setAberto] = useState(false)
   const { usuario, sair } = useUsuario()
   const navegar = useNavigate()
+  const { hash } = useLocation()
+
+  // Sobre e Contato ficam na mesma pagina, entao olha o #contato
+  function ativo(link: string, isActive: boolean) {
+    if (link === '/sobre#contato') return isActive && hash === '#contato'
+    if (link === '/sobre') return isActive && hash !== '#contato'
+    return isActive
+  }
 
   async function fazerLogout() {
     await sair()
@@ -34,7 +43,7 @@ export default function Cabecalho() {
               key={item.nome}
               to={item.link}
               end
-              className={({ isActive }) => 'text-sm font-semibold ' + (isActive ? "text-primary" : "hover:text-secondary")}
+              className={({ isActive }) => 'text-sm font-semibold ' + (ativo(item.link, isActive) ? 'text-primary' : 'hover:text-secondary')}
             >
               {item.nome}
             </NavLink>
@@ -44,7 +53,8 @@ export default function Cabecalho() {
         <div className="hidden items-center gap-3 md:flex">
           {usuario ? (
             <>
-              <Link to="/painel" className="text-sm font-semibold">
+              <Link to="/painel" className="flex items-center gap-2 text-sm font-semibold hover:text-primary">
+                <FaUserCircle className="text-2xl text-secondary" />
                 Olá, {usuario.nome.split(' ')[0]}
               </Link>
               <button onClick={fazerLogout} className="botao-borda">

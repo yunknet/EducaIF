@@ -18,7 +18,7 @@ async function usuarioLogado(req) {
   const token = lerCookie(req)
   if (!token) return null
   const { rows } = await db.query(
-    `SELECT u.id, u.nome, u.email, u.tipo FROM sessoes s
+    `SELECT u.id, u.nome, u.email, u.tipo, u.area, u.criado_em FROM sessoes s
      JOIN usuarios u ON u.id = s.usuario_id
      WHERE s.token = $1 AND s.expira_em > NOW()`,
     [hashToken(token)],
@@ -130,6 +130,12 @@ app.post('/api/cadastro', async (req, res) => {
     return res.status(400).json({ erro: 'Algum campo ficou grande demais' })
   }
 
+  // instrutor precisa escolher um curso que existe
+  if (tipo === 'instrutor') {
+    const curso = await db.query('SELECT 1 FROM cursos WHERE titulo = $1', [String(area || '')])
+    if (curso.rowCount === 0) return res.status(400).json({ erro: 'Selecione um curso válido para ensinar' })
+  }
+
   const emailLimpo = String(email).trim().toLowerCase()
   const existe = await db.query('SELECT 1 FROM usuarios WHERE email = $1', [emailLimpo])
   if (existe.rowCount > 0) return res.status(400).json({ erro: 'Esse e-mail já está cadastrado' })
@@ -163,11 +169,27 @@ app.get('/api/eu', async (req, res) => {
   if (!usuario) return res.status(401).json({ erro: 'Não está logado' })
 
   const { rows } = await db.query(
-    `SELECT c.slug, c.titulo FROM matriculas m JOIN cursos c ON c.id = m.curso_id
+    `SELECT c.slug, c.titulo, c.horas, c.nivel, m.criado_em AS matriculado_em,
+       (SELECT COUNT(*) FROM modulos WHERE curso_id = c.id)::int AS total_modulos
+     FROM matriculas m JOIN cursos c ON c.id = m.curso_id
      WHERE m.usuario_id = $1 ORDER BY m.criado_em DESC`,
     [usuario.id],
   )
-  res.json({ ...usuario, cursos: rows })
+
+  // instrutor: curso que ele escolheu e quantos alunos tem
+  let ensina = null
+  if (usuario.tipo === 'instrutor' && usuario.area) {
+    const r = await db.query(
+      `SELECT c.slug, c.titulo, c.horas, c.nivel,
+         (SELECT COUNT(*) FROM matriculas WHERE curso_id = c.id)::int AS alunos,
+         (SELECT COUNT(*) FROM modulos WHERE curso_id = c.id)::int AS total_modulos
+       FROM cursos c WHERE c.titulo = $1`,
+      [usuario.area],
+    )
+    ensina = r.rows[0] || null
+  }
+
+  res.json({ ...usuario, cursos: rows, ensina })
 })
 
 app.post('/api/logout', async (req, res) => {

@@ -1,6 +1,21 @@
 import { Link } from 'react-router-dom'
+import { FaWhatsapp, FaEnvelope, FaPhoneAlt, FaInstagram, FaFacebookF, FaYoutube, FaLinkedinIn, FaHeadset } from 'react-icons/fa'
 import logoBranca from '../assets/logo-vertical-white.png'
 import logo from '../assets/logo-horizontal-color.png'
+
+const contatos = [
+  { nome: 'WhatsApp', icone: <FaWhatsapp /> },
+  { nome: 'E-mail', icone: <FaEnvelope /> },
+  { nome: 'Telefone', icone: <FaPhoneAlt /> },
+]
+
+// so para mostrar as redes, nao tem link
+const redes = [
+  { nome: 'Instagram', icone: <FaInstagram /> },
+  { nome: 'Facebook', icone: <FaFacebookF /> },
+  { nome: 'YouTube', icone: <FaYoutube /> },
+  { nome: 'LinkedIn', icone: <FaLinkedinIn /> },
+]
 
 export default function Rodape() {
   return (
@@ -15,18 +30,18 @@ export default function Rodape() {
           <div>
             <h4 className="mb-3 text-sm font-bold">Fale conosco</h4>
             <div className="mb-6 flex gap-3">
-              {['WhatsApp', 'E-mail', 'Telefone'].map((nome) => (
-                <a key={nome} href="/sobre#contato" title={nome} className="flex h-10 w-10 items-center justify-center bg-white text-xl text-black">
-                  ★
-                </a>
+              {contatos.map((c) => (
+                <Link key={c.nome} to="/sobre#contato" title={c.nome} className="flex h-10 w-10 items-center justify-center bg-white text-xl text-secondary hover:bg-primary hover:text-white">
+                  {c.icone}
+                </Link>
               ))}
             </div>
             <h4 className="mb-3 text-sm font-bold">Siga nossas redes</h4>
             <div className="flex gap-2">
-              {['Instagram', 'Facebook', 'YouTube', 'LinkedIn'].map((nome) => (
-                <a key={nome} href="#" title={nome} className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-black">
-                  ★
-                </a>
+              {redes.map((r) => (
+                <span key={r.nome} title={r.nome} className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-secondary">
+                  {r.icone}
+                </span>
               ))}
             </div>
           </div>
@@ -40,7 +55,7 @@ export default function Rodape() {
               <li><Link to="/cadastro/aluno">Cadastre-se</Link></li>
             </ul>
             <Link to="/sobre#contato" className="inline-flex items-center gap-2 rounded bg-primary px-4 py-1 text-xs text-white hover:bg-primary-hover">
-              ★ Falar com suporte
+              <FaHeadset /> Falar com suporte
             </Link>
           </div>
         </div>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <rect width="400" height="240" fill="#E8F1FA"/>
+  <circle cx="340" cy="50" r="60" fill="#D3E4F5"/>
+  <rect x="70" y="40" width="260" height="165" rx="10" fill="#FFFFFF" stroke="#0F6CBF" stroke-width="4"/>
+  <rect x="70" y="40" width="260" height="28" rx="10" fill="#0F6CBF"/>
+  <rect x="70" y="58" width="260" height="10" fill="#0F6CBF"/>
+  <circle cx="88" cy="54" r="5" fill="#F98012"/>
+  <circle cx="104" cy="54" r="5" fill="#FFCC00"/>
+  <circle cx="120" cy="54" r="5" fill="#09CF24"/>
+  <rect x="140" y="48" width="170" height="12" rx="6" fill="#FFFFFF" opacity="0.8"/>
+  <text x="90" y="105" font-family="Courier New, monospace" font-size="20" font-weight="bold" fill="#F98012">&lt;html&gt;</text>
+  <rect x="110" y="118" width="120" height="10" rx="5" fill="#0F6CBF"/>
+  <rect x="110" y="136" width="170" height="10" rx="5" fill="#2B7FCB" opacity="0.6"/>
+  <rect x="110" y="154" width="90" height="10" rx="5" fill="#FC9C44"/>
+  <text x="90" y="188" font-family="Courier New, monospace" font-size="20" font-weight="bold" fill="#F98012">&lt;/html&gt;</text>
+  <rect x="250" y="150" width="60" height="40" rx="6" fill="#F98012"/>
+  <text x="280" y="177" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF">CSS</text>
+</svg>

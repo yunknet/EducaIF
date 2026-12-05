@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { FaSearch } from 'react-icons/fa'
 import { api } from '../api'
 import type { Curso } from '../api'
 import CardCurso from '../components/CardCurso'
@@ -62,7 +63,9 @@ export default function Cursos() {
             className="mx-auto mt-6 flex max-w-2xl gap-3"
           >
             <input value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Buscar curso..." className="campo" />
-            <button className="botao">Buscar</button>
+            <button className="botao flex items-center gap-2">
+              <FaSearch /> Buscar
+            </button>
           </form>
         </div>
       </section>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <rect width="400" height="240" fill="#FFF3E6"/>
+  <circle cx="200" cy="120" r="100" fill="#FFE3C7"/>
+  <circle cx="140" cy="115" r="65" fill="#FFFFFF" stroke="#F98012" stroke-width="8"/>
+  <circle cx="140" cy="115" r="5" fill="#2B2A2A"/>
+  <line x1="140" y1="115" x2="140" y2="75" stroke="#2B2A2A" stroke-width="5" stroke-linecap="round"/>
+  <line x1="140" y1="115" x2="170" y2="130" stroke="#0F6CBF" stroke-width="5" stroke-linecap="round"/>
+  <rect x="137" y="56" width="6" height="10" fill="#F98012"/>
+  <rect x="137" y="164" width="6" height="10" fill="#F98012"/>
+  <rect x="81" y="112" width="10" height="6" fill="#F98012"/>
+  <rect x="189" y="112" width="10" height="6" fill="#F98012"/>
+  <rect x="235" y="45" width="90" height="160" rx="14" fill="#2B2A2A"/>
+  <rect x="243" y="60" width="74" height="125" rx="4" fill="#FFFFFF"/>
+  <rect x="249" y="68" width="62" height="40" rx="3" fill="#0F6CBF"/>
+  <polygon points="273,78 273,98 291,88" fill="#FFFFFF"/>
+  <rect x="249" y="116" width="62" height="6" rx="3" fill="#2B2A2A" opacity="0.4"/>
+  <rect x="249" y="128" width="45" height="6" rx="3" fill="#2B2A2A" opacity="0.3"/>
+  <rect x="249" y="160" width="62" height="16" rx="4" fill="#F98012"/>
+  <circle cx="280" cy="195" r="4" fill="#7A7A7A"/>
+</svg>

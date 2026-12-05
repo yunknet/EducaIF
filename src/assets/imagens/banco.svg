@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <rect width="400" height="240" fill="#E8F1FA"/>
+  <circle cx="350" cy="200" r="70" fill="#D3E4F5"/>
+  <g>
+    <rect x="60" y="60" width="110" height="130" fill="#0F6CBF"/>
+    <ellipse cx="115" cy="190" rx="55" ry="18" fill="#0F6CBF"/>
+    <ellipse cx="115" cy="103" rx="55" ry="18" fill="#2B7FCB"/>
+    <ellipse cx="115" cy="146" rx="55" ry="18" fill="#2B7FCB"/>
+    <rect x="60" y="103" width="110" height="43" fill="#0F6CBF"/>
+    <rect x="60" y="146" width="110" height="44" fill="#0F6CBF"/>
+    <ellipse cx="115" cy="146" rx="55" ry="18" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+    <ellipse cx="115" cy="103" rx="55" ry="18" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+    <ellipse cx="115" cy="60" rx="55" ry="18" fill="#2B7FCB" stroke="#FFFFFF" stroke-width="3"/>
+  </g>
+  <rect x="210" y="55" width="150" height="130" rx="6" fill="#FFFFFF" stroke="#F98012" stroke-width="3"/>
+  <rect x="210" y="55" width="150" height="28" rx="6" fill="#F98012"/>
+  <text x="285" y="74" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF">alunos</text>
+  <line x1="210" y1="109" x2="360" y2="109" stroke="#E7E7E7" stroke-width="2"/>
+  <line x1="210" y1="135" x2="360" y2="135" stroke="#E7E7E7" stroke-width="2"/>
+  <line x1="210" y1="161" x2="360" y2="161" stroke="#E7E7E7" stroke-width="2"/>
+  <line x1="250" y1="83" x2="250" y2="185" stroke="#E7E7E7" stroke-width="2"/>
+  <rect x="220" y="92" width="20" height="8" rx="4" fill="#0F6CBF"/>
+  <rect x="260" y="92" width="80" height="8" rx="4" fill="#2B2A2A" opacity="0.4"/>
+  <rect x="220" y="118" width="20" height="8" rx="4" fill="#0F6CBF"/>
+  <rect x="260" y="118" width="60" height="8" rx="4" fill="#2B2A2A" opacity="0.4"/>
+  <rect x="220" y="144" width="20" height="8" rx="4" fill="#0F6CBF"/>
+  <rect x="260" y="144" width="70" height="8" rx="4" fill="#2B2A2A" opacity="0.4"/>
+  <rect x="220" y="170" width="20" height="8" rx="4" fill="#0F6CBF"/>
+  <rect x="260" y="170" width="50" height="8" rx="4" fill="#2B2A2A" opacity="0.4"/>
+</svg>

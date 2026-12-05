@@ -26,7 +26,19 @@ export type Usuario = {
   nome: string
   email: string
   tipo: 'aluno' | 'instrutor'
-  cursos?: { slug: string; titulo: string }[]
+  area?: string | null
+  criado_em?: string
+  cursos?: CursoDoUsuario[]
+  ensina?: (CursoDoUsuario & { alunos: number }) | null
+}
+
+export type CursoDoUsuario = {
+  slug: string
+  titulo: string
+  horas: number
+  nivel: string
+  total_modulos: number
+  matriculado_em?: string
 }
 
 // funcao para chamar a API do servidor

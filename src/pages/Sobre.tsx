@@ -1,20 +1,31 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { api } from '../api'
+import { FaUserGraduate, FaBookOpen, FaChalkboardTeacher, FaSmile, FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaClock, FaInstagram, FaFacebookF, FaYoutube, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa'
 import Imagem from '../components/Imagem'
+import escola from '../assets/imagens/escola.svg'
 
 const numeros = [
-  { valor: '1200', texto: 'Alunos matriculados', escuro: true },
-  { valor: '35', texto: 'Cursos disponíveis', escuro: false },
-  { valor: '18', texto: 'Instrutores', escuro: true },
-  { valor: '98%', texto: 'Alunos satisfeitos', escuro: false },
+  { valor: '1200', texto: 'Alunos matriculados', escuro: true, icone: <FaUserGraduate /> },
+  { valor: '35', texto: 'Cursos disponíveis', escuro: false, icone: <FaBookOpen /> },
+  { valor: '18', texto: 'Instrutores', escuro: true, icone: <FaChalkboardTeacher /> },
+  { valor: '98%', texto: 'Alunos satisfeitos', escuro: false, icone: <FaSmile /> },
 ]
 
 const contatos = [
-  ['Endereço', 'Rua das Flores, 123 - Centro'],
-  ['Telefone', '(11) 4002-8922'],
-  ['E-mail', 'contato@educaif.edu.br'],
-  ['Horário', 'Segunda a sexta, das 8h às 17h'],
+  { titulo: 'Endereço', valor: 'Rua das Flores, 123 - Centro', icone: <FaMapMarkerAlt /> },
+  { titulo: 'Telefone', valor: '(11) 4002-8922', icone: <FaPhoneAlt /> },
+  { titulo: 'E-mail', valor: 'contato@educaif.edu.br', icone: <FaEnvelope /> },
+  { titulo: 'Horário', valor: 'Segunda a sexta, das 8h às 17h', icone: <FaClock /> },
+]
+
+// redes sociais (so representacao, sem link)
+const redes = [
+  { nome: 'Instagram', usuario: '@educaif', icone: <FaInstagram />, cor: 'bg-primary' },
+  { nome: 'Facebook', usuario: '/educaif', icone: <FaFacebookF />, cor: 'bg-secondary' },
+  { nome: 'YouTube', usuario: 'EducaIF', icone: <FaYoutube />, cor: 'bg-primary' },
+  { nome: 'LinkedIn', usuario: 'EducaIF', icone: <FaLinkedinIn />, cor: 'bg-secondary' },
+  { nome: 'WhatsApp', usuario: '(11) 94002-8922', icone: <FaWhatsapp />, cor: 'bg-primary' },
 ]
 
 export default function Sobre() {
@@ -50,7 +61,7 @@ export default function Sobre() {
             </p>
             <p className="text-sm">Começamos em 2020 com poucos cursos e hoje atendemos alunos de várias cidades.</p>
           </div>
-          <Imagem className="h-56 md:h-72" />
+          <Imagem src={escola} alt="Escola EducaIF" className="h-56 md:h-72" />
         </div>
       </section>
 
@@ -60,7 +71,10 @@ export default function Sobre() {
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {numeros.map((n) => (
               <div key={n.texto} className={'p-5 text-white ' + (n.escuro ? 'bg-secondary' : 'bg-primary')}>
-                <p className="text-3xl font-bold md:text-5xl">{n.valor}</p>
+                <div className="flex items-center justify-between">
+                  <p className="text-3xl font-bold md:text-5xl">{n.valor}</p>
+                  <span className="text-2xl md:text-3xl">{n.icone}</span>
+                </div>
                 <p className="mt-1 text-xs font-bold md:text-sm">{n.texto}</p>
               </div>
             ))}
@@ -71,12 +85,28 @@ export default function Sobre() {
           <div>
             <h2 className="mb-3 text-2xl font-bold text-titulo md:text-3xl">Fale com a gente</h2>
             <p className="mb-5 text-sm">Tem alguma dúvida? Mande uma mensagem que respondemos em até 2 dias úteis.</p>
-            {contatos.map(([titulo, valor]) => (
-              <div key={titulo} className="mb-3 text-xs">
-                <p className="font-bold text-titulo">{titulo}</p>
-                <p>{valor}</p>
+            {contatos.map((c) => (
+              <div key={c.titulo} className="mb-3 flex items-center gap-3 text-xs">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-secondary text-white">{c.icone}</span>
+                <div>
+                  <p className="font-bold text-titulo">{c.titulo}</p>
+                  <p>{c.valor}</p>
+                </div>
               </div>
             ))}
+
+            <h3 className="mb-3 mt-8 text-lg font-bold text-titulo">Siga nossas redes sociais</h3>
+            <div className="flex flex-col gap-2">
+              {redes.map((r) => (
+                <div key={r.nome} className="flex items-center gap-3 bg-white p-2 text-xs">
+                  <span className={'flex h-9 w-9 shrink-0 items-center justify-center rounded text-lg text-white ' + r.cor}>{r.icone}</span>
+                  <div>
+                    <p className="font-bold text-titulo">{r.nome}</p>
+                    <p>{r.usuario}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
           <form onSubmit={enviar} className="flex flex-col gap-4 bg-white p-6">

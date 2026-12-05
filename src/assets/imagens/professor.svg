@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <rect width="400" height="240" fill="#E8F1FA"/>
+  <rect x="150" y="30" width="220" height="130" rx="4" fill="#0A4A8A" stroke="#C68B59" stroke-width="8"/>
+  <text x="180" y="75" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF">a + b = c</text>
+  <rect x="180" y="95" width="120" height="6" rx="3" fill="#FFFFFF" opacity="0.7"/>
+  <rect x="180" y="110" width="90" height="6" rx="3" fill="#FFFFFF" opacity="0.7"/>
+  <rect x="180" y="125" width="150" height="6" rx="3" fill="#FFCC00" opacity="0.8"/>
+  <rect x="140" y="160" width="240" height="8" fill="#C68B59"/>
+  <circle cx="95" cy="80" r="26" fill="#E0AC7E"/>
+  <path d="M69 78 Q70 52 95 52 Q120 52 121 78 Q118 64 95 64 Q72 64 69 78" fill="#7A4A2A"/>
+  <rect x="80" y="76" width="30" height="8" rx="4" fill="none" stroke="#2B2A2A" stroke-width="2"/>
+  <path d="M50 230 Q50 120 95 116 Q140 120 140 230 Z" fill="#0F6CBF"/>
+  <polygon points="95,118 88,150 95,160 102,150" fill="#F98012"/>
+  <line x1="128" y1="140" x2="165" y2="95" stroke="#E0AC7E" stroke-width="12" stroke-linecap="round"/>
+  <line x1="165" y1="95" x2="180" y2="78" stroke="#2B2A2A" stroke-width="3"/>
+</svg>

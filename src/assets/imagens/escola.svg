@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <rect width="400" height="240" fill="#E8F1FA"/>
+  <circle cx="340" cy="50" r="28" fill="#FFCC00"/>
+  <rect x="0" y="200" width="400" height="40" fill="#09CF24" opacity="0.5"/>
+  <polygon points="200,30 320,90 80,90" fill="#F98012"/>
+  <rect x="95" y="90" width="210" height="115" fill="#FFFFFF" stroke="#0F6CBF" stroke-width="4"/>
+  <text x="200" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF">EducaIF</text>
+  <rect x="115" y="105" width="30" height="26" fill="#2B7FCB"/>
+  <rect x="160" y="105" width="30" height="26" fill="#2B7FCB"/>
+  <rect x="210" y="105" width="30" height="26" fill="#2B7FCB"/>
+  <rect x="255" y="105" width="30" height="26" fill="#2B7FCB"/>
+  <rect x="115" y="145" width="30" height="26" fill="#2B7FCB"/>
+  <rect x="255" y="145" width="30" height="26" fill="#2B7FCB"/>
+  <rect x="180" y="150" width="40" height="55" fill="#0A4A8A"/>
+  <circle cx="212" cy="178" r="3" fill="#FFCC00"/>
+  <rect x="40" y="150" width="10" height="55" fill="#7A4A2A"/>
+  <circle cx="45" cy="140" r="25" fill="#09CF24"/>
+  <rect x="350" y="150" width="10" height="55" fill="#7A4A2A"/>
+  <circle cx="355" cy="140" r="25" fill="#09CF24"/>
+</svg>

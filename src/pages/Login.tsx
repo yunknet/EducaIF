@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { api } from '../api'
 import Imagem from '../components/Imagem'
+import estudante from '../assets/imagens/estudante.svg'
 import { useUsuario } from '../components/UsuarioContexto'
 
 export default function Login() {
@@ -35,7 +36,7 @@ export default function Login() {
         <div className="hidden md:block">
           <h1 className="text-4xl font-extrabold text-titulo">Bem-vindo de volta!</h1>
           <p className="mb-6 mt-3 text-xl">Entre na sua conta para continuar seus cursos.</p>
-          <Imagem className="h-64" />
+          <Imagem src={estudante} alt="Aluno estudando" className="h-64" />
         </div>
 
         <div>

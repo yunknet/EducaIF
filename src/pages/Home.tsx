@@ -2,20 +2,23 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api'
 import type { Curso } from '../api'
-import Imagem from '../components/Imagem'
+import { FaBookOpen, FaAward, FaLaptop, FaChalkboardTeacher, FaDoorOpen, FaDesktop } from 'react-icons/fa'
 import CardCurso from '../components/CardCurso'
+import estudante from '../assets/imagens/estudante.svg'
+import tempo from '../assets/imagens/tempo.svg'
+import professor from '../assets/imagens/professor.svg'
 
 const slides = [
-  { titulo: 'Aprenda de graça', subtitulo: 'Cursos online feitos pelos professores do instituto', botao: 'Ver cursos', link: '/cursos' },
-  { titulo: 'Estude no seu tempo', subtitulo: 'As aulas ficam disponíveis quando você quiser', botao: 'Criar minha conta', link: '/cadastro/aluno' },
-  { titulo: 'Quer ensinar?', subtitulo: 'Cadastre-se como instrutor e crie seus cursos', botao: 'Sou instrutor', link: '/cadastro/instrutor' },
+  { titulo: 'Aprenda de graça', subtitulo: 'Cursos online feitos pelos professores do instituto', botao: 'Ver cursos', link: '/cursos', imagem: estudante },
+  { titulo: 'Estude no seu tempo', subtitulo: 'As aulas ficam disponíveis quando você quiser', botao: 'Criar minha conta', link: '/cadastro/aluno', imagem: tempo },
+  { titulo: 'Quer ensinar?', subtitulo: 'Cadastre-se como instrutor e crie seus cursos', botao: 'Sou instrutor', link: '/cadastro/instrutor', imagem: professor },
 ]
 
 const informacoes = [
-  { titulo: 'Cursos gratuitos', texto: 'Todos os cursos são gratuitos para alunos e para a comunidade.' },
-  { titulo: 'Certificado', texto: 'Ao terminar o curso você recebe um certificado.' },
-  { titulo: 'Aulas online', texto: 'Assista pelo computador ou pelo celular, onde estiver.' },
-  { titulo: 'Professores do IF', texto: 'Os cursos são feitos pelos professores do instituto.' },
+  { icone: FaBookOpen, titulo: 'Cursos gratuitos', texto: 'Todos os cursos são gratuitos para alunos e para a comunidade.' },
+  { icone: FaAward, titulo: 'Certificado', texto: 'Ao terminar o curso você recebe um certificado.' },
+  { icone: FaLaptop, titulo: 'Aulas online', texto: 'Assista pelo computador ou pelo celular, onde estiver.' },
+  { icone: FaChalkboardTeacher, titulo: 'Professores do IF', texto: 'Os cursos são feitos pelos professores do instituto.' },
 ]
 
 const perguntas = [
@@ -46,11 +49,9 @@ export default function Home() {
     <>
       {/* slider */}
       <section className="container-site py-6">
-        <div className="relative flex h-64 items-center justify-center md:h-80">
-          <div className="absolute inset-0 opacity-50">
-            <Imagem className="h-full" />
-          </div>
-          <div className="relative z-10 px-12 text-center">
+        <div className="relative flex h-64 items-center overflow-hidden bg-light md:h-80">
+          <img src={atual.imagem} alt="" className="absolute inset-0 h-full w-full object-cover opacity-30 md:left-auto md:w-1/2 md:opacity-100" />
+          <div className="relative z-10 w-full px-12 text-center md:w-1/2">
             <h1 className="text-2xl font-extrabold text-titulo md:text-4xl">{atual.titulo}</h1>
             <p className="mb-5 mt-2 md:text-2xl">{atual.subtitulo}</p>
             <Link to={atual.link} className="botao">
@@ -63,7 +64,7 @@ export default function Home() {
           <button onClick={avancar} className="absolute right-2 z-10 bg-secondary px-2 py-3 text-2xl text-white md:right-4" aria-label="Próximo">
             ›
           </button>
-          <div className="absolute bottom-4 z-10 flex gap-3">
+          <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-3">
             {slides.map((_, i) => (
               <button key={i} onClick={() => setSlide(i)} className={'h-1 w-10 ' + (i === slide ? 'bg-primary' : 'bg-secondary')} aria-label={'Slide ' + (i + 1)} />
             ))}
@@ -81,7 +82,9 @@ export default function Home() {
           <div className="grid gap-2 sm:grid-cols-2">
             {informacoes.map((info) => (
               <div key={info.titulo} className="flex items-center gap-3 bg-white p-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary text-2xl text-white">★</span>
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary text-xl text-white">
+                  <info.icone />
+                </span>
                 <div>
                   <h3 className="font-bold text-titulo">{info.titulo}</h3>
                   <p className="text-xs">{info.texto}</p>
@@ -104,13 +107,13 @@ export default function Home() {
           <div className="grid gap-2 sm:grid-cols-2">
             <div className="rounded-lg bg-secondary p-5 text-white">
               <div className="flex items-center justify-between text-4xl font-bold">
-                20 <span>★</span>
+                20 <FaDoorOpen />
               </div>
               <p className="mt-3 text-sm">Salas ativas disponíveis para diversos estilos de aula, dinâmicas e apresentações de trabalho.</p>
             </div>
             <div className="rounded-lg bg-primary p-5 text-white">
               <div className="flex items-center justify-between text-4xl font-bold">
-                6 <span>★</span>
+                6 <FaDesktop />
               </div>
               <p className="mt-3 text-sm">Laboratórios de informática com internet para quem não tem computador em casa.</p>
             </div>

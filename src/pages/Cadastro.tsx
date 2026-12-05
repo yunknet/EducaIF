@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { FaUserGraduate, FaChalkboardTeacher } from 'react-icons/fa'
 import { api } from '../api'
+import type { Curso } from '../api'
 import { useUsuario } from '../components/UsuarioContexto'
 
 type Props = { tipo: 'aluno' | 'instrutor' }
@@ -16,8 +18,16 @@ export default function Cadastro({ tipo }: Props) {
   const [aceito, setAceito] = useState(false)
   const [erro, setErro] = useState('')
   const [enviando, setEnviando] = useState(false)
+  const [cursos, setCursos] = useState<Curso[]>([])
   const { atualizar } = useUsuario()
   const navegar = useNavigate()
+
+  // lista de cursos para o instrutor escolher
+  useEffect(() => {
+    if (tipo === 'instrutor') {
+      api<Curso[]>('/cursos').then(setCursos).catch(() => setCursos([]))
+    }
+  }, [tipo])
 
   function mudar(campo: string, valor: string) {
     setForm({ ...form, [campo]: valor })
@@ -56,7 +66,9 @@ export default function Cadastro({ tipo }: Props) {
         <div className="mt-8 grid w-full max-w-2xl gap-4 sm:grid-cols-2">
           {opcoes.map((op) => (
             <Link key={op.tipo} to={op.link} className={'bg-white p-6 ' + (op.tipo === tipo ? 'border-[3px] border-primary' : 'border border-gray-400')}>
-              <div className={'mb-3 h-12 w-12 rounded-full ' + (op.tipo === tipo ? 'bg-primary' : 'bg-secondary')} />
+              <div className={'mb-3 flex h-12 w-12 items-center justify-center rounded-full text-xl text-white ' + (op.tipo === tipo ? 'bg-primary' : 'bg-secondary')}>
+                {op.tipo === 'aluno' ? <FaUserGraduate /> : <FaChalkboardTeacher />}
+              </div>
               <h2 className="text-xl font-bold text-titulo">{op.titulo}</h2>
               <p className="mt-1 text-sm">{op.texto}</p>
             </Link>
@@ -76,8 +88,15 @@ export default function Cadastro({ tipo }: Props) {
             </label>
             {tipo === 'instrutor' && (
               <label className="text-xs font-bold sm:col-span-2">
-                Área em que você quer ensinar
-                <input required value={form.area} onChange={(e) => mudar('area', e.target.value)} placeholder="Ex: Programação, Design, Inglês..." className="campo mt-1 font-normal" />
+                Curso que você quer ensinar
+                <select required value={form.area} onChange={(e) => mudar('area', e.target.value)} className="campo mt-1 font-normal">
+                  <option value="">Selecione um curso</option>
+                  {cursos.map((c) => (
+                    <option key={c.id} value={c.titulo}>
+                      {c.titulo}
+                    </option>
+                  ))}
+                </select>
               </label>
             )}
             <label className="text-xs font-bold">

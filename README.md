@@ -47,6 +47,7 @@ O site abre em http://localhost:5173
 
 ```
 server/        API em Express e o banco.sql (tabelas e cursos)
+docs/          diagrama das tabelas do banco (banco-de-dados.md)
 src/pages/     uma página para cada tela do Figma
 src/components cabeçalho, rodapé e cartão de curso
 ```

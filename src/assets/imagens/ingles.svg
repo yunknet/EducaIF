@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <rect width="400" height="240" fill="#E8F1FA"/>
+  <circle cx="360" cy="40" r="70" fill="#D3E4F5"/>
+  <rect x="45" y="40" width="180" height="90" rx="20" fill="#0F6CBF"/>
+  <polygon points="80,130 110,130 75,160" fill="#0F6CBF"/>
+  <text x="135" y="97" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#FFFFFF">Hello!</text>
+  <rect x="185" y="115" width="170" height="85" rx="20" fill="#F98012"/>
+  <polygon points="320,200 290,200 330,228" fill="#F98012"/>
+  <text x="270" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#FFFFFF">Olá!</text>
+  <rect x="250" y="40" width="90" height="56" rx="4" fill="#FFFFFF" stroke="#2B2A2A" stroke-width="2"/>
+  <text x="295" y="64" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0F6CBF">A → Z</text>
+  <rect x="265" y="74" width="60" height="6" rx="3" fill="#2B2A2A" opacity="0.3"/>
+  <rect x="265" y="84" width="40" height="6" rx="3" fill="#2B2A2A" opacity="0.3"/>
+</svg>

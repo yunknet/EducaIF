@@ -2,7 +2,10 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api } from '../api'
 import type { CursoCompleto } from '../api'
+import { FaClock, FaSignal, FaAward, FaLayerGroup, FaPlayCircle, FaCheckCircle } from 'react-icons/fa'
 import Imagem from '../components/Imagem'
+import { imagemDoCurso } from '../imagens'
+import avatar from '../assets/imagens/avatar.svg'
 import { useUsuario } from '../components/UsuarioContexto'
 
 export default function Curso() {
@@ -58,12 +61,23 @@ export default function Curso() {
           <div>
             <h1 className="text-3xl font-extrabold text-titulo md:text-4xl">{curso.titulo}</h1>
             <p className="mt-3 md:text-xl">{curso.resumo}</p>
-            <p className="mt-3 text-xs font-semibold">
-              {curso.horas} horas &nbsp; {curso.nivel} &nbsp; Com certificado &nbsp; {curso.modulos.length} módulos
+            <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold">
+              <span className="flex items-center gap-1">
+                <FaClock className="text-secondary" /> {curso.horas} horas
+              </span>
+              <span className="flex items-center gap-1">
+                <FaSignal className="text-primary" /> {curso.nivel}
+              </span>
+              <span className="flex items-center gap-1">
+                <FaAward className="text-secondary" /> Com certificado
+              </span>
+              <span className="flex items-center gap-1">
+                <FaLayerGroup className="text-primary" /> {curso.modulos.length} módulos
+              </span>
             </p>
           </div>
           <div className="bg-white">
-            <Imagem className="h-40" />
+            <Imagem src={imagemDoCurso(curso.slug)} alt={curso.titulo} className="h-44" />
             <div className="p-5">
               <p className="mb-3 text-2xl font-bold text-titulo">{curso.gratuito ? 'Gratuito' : 'Pago'}</p>
               {curso.matriculado ? (
@@ -84,9 +98,11 @@ export default function Curso() {
           <h2 className="mb-3 text-2xl font-bold text-titulo">Sobre o curso</h2>
           <p className="max-w-3xl text-sm">{curso.descricao}</p>
           <h3 className="mb-3 mt-5 font-bold text-titulo">O que você vai aprender</h3>
-          <ul className="list-disc pl-5 text-sm leading-7">
+          <ul className="text-sm leading-7">
             {curso.aprender.map((item) => (
-              <li key={item}>{item}</li>
+              <li key={item} className="flex items-center gap-2">
+                <FaCheckCircle className="shrink-0 text-sucess" /> {item}
+              </li>
             ))}
           </ul>
         </div>
@@ -110,8 +126,8 @@ export default function Curso() {
                 {aberto === modulo.id && (
                   <ul className="px-5 pb-4 text-xs leading-6">
                     {modulo.aulas.map((aula) => (
-                      <li key={aula.ordem}>
-                        Aula {aula.ordem} - {aula.titulo}
+                      <li key={aula.ordem} className="flex items-center gap-2">
+                        <FaPlayCircle className="shrink-0 text-primary" /> Aula {aula.ordem} - {aula.titulo}
                       </li>
                     ))}
                   </ul>
@@ -126,7 +142,7 @@ export default function Curso() {
         <div className="container-site">
           <h2 className="mb-5 text-2xl font-bold text-titulo">Instrutor</h2>
           <div className="flex items-center gap-6">
-            <div className="h-20 w-20 shrink-0 rounded-full bg-secondary" />
+            <img src={avatar} alt={curso.instrutor_nome} className="h-20 w-20 shrink-0 rounded-full" />
             <div>
               <p className="font-bold text-titulo">{curso.instrutor_nome}</p>
               <p className="text-xs">{curso.instrutor_cargo}</p>
