@@ -4,6 +4,7 @@ import { api } from '../api'
 import type { Curso } from '../api'
 import { FaBookOpen, FaAward, FaLaptop, FaChalkboardTeacher, FaDoorOpen, FaDesktop } from 'react-icons/fa'
 import CardCurso from '../components/CardCurso'
+import { useUsuario } from '../components/UsuarioContexto'
 import estudante from '../assets/imagens/estudante.svg'
 import tempo from '../assets/imagens/tempo.svg'
 import professor from '../assets/imagens/professor.svg'
@@ -11,7 +12,7 @@ import professor from '../assets/imagens/professor.svg'
 const slides = [
   { titulo: 'Aprenda de graça', subtitulo: 'Cursos online feitos pelos professores do instituto', botao: 'Ver cursos', link: '/cursos', imagem: estudante },
   { titulo: 'Estude no seu tempo', subtitulo: 'As aulas ficam disponíveis quando você quiser', botao: 'Criar minha conta', link: '/cadastro/aluno', imagem: tempo },
-  { titulo: 'Quer ensinar?', subtitulo: 'Cadastre-se como instrutor e crie seus cursos', botao: 'Sou instrutor', link: '/cadastro/instrutor', imagem: professor },
+  { titulo: 'Quer ensinar?', subtitulo: 'Cadastre-se como instrutor e escolha o curso que quer ensinar', botao: 'Sou instrutor', link: '/cadastro/instrutor', imagem: professor },
 ]
 
 const informacoes = [
@@ -24,13 +25,14 @@ const informacoes = [
 const perguntas = [
   { pergunta: 'Os cursos são pagos?', resposta: 'Não. Todos os cursos da EducaIF são gratuitos, basta criar sua conta e se matricular.' },
   { pergunta: 'Preciso ser aluno do instituto?', resposta: 'Não precisa. Qualquer pessoa pode se cadastrar e fazer os cursos.' },
-  { pergunta: 'Como faço para dar aulas?', resposta: 'Faça o cadastro de instrutor. Depois a nossa equipe entra em contato para montar o seu curso.' },
+  { pergunta: 'Como faço para dar aulas?', resposta: 'Faça o cadastro de instrutor e escolha o curso que quer ensinar. Depois a nossa equipe entra em contato pelo seu e-mail para combinar as aulas.' },
 ]
 
 export default function Home() {
   const [slide, setSlide] = useState(0)
   const [cursos, setCursos] = useState<Curso[]>([])
   const [aberta, setAberta] = useState<number | null>(null)
+  const { usuario } = useUsuario()
 
   useEffect(() => {
     api<Curso[]>('/cursos').then((lista) => setCursos(lista.slice(0, 5))).catch(() => setCursos([]))
@@ -43,7 +45,8 @@ export default function Home() {
     setSlide(slide === slides.length - 1 ? 0 : slide + 1)
   }
 
-  const atual = slides[slide]
+  // quem ja entrou na conta nao precisa ver "criar conta": o botao leva para o painel
+  const atual = usuario && slide > 0 ? { ...slides[slide], botao: 'Ir para meu painel', link: '/painel' } : slides[slide]
 
   return (
     <>

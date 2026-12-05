@@ -55,7 +55,10 @@ export default function Cabecalho() {
             <>
               <Link to="/painel" className="flex items-center gap-2 text-sm font-semibold hover:text-primary">
                 <FaUserCircle className="text-2xl text-secondary" />
-                Olá, {usuario.nome.split(' ')[0]}
+                <span className="leading-tight">
+                  Olá, {usuario.nome.split(' ')[0]}
+                  <span className="block text-xs font-normal text-gray-600">{usuario.tipo === 'aluno' ? 'Aluno' : 'Instrutor'}</span>
+                </span>
               </Link>
               <button onClick={fazerLogout} className="botao-borda">
                 Sair

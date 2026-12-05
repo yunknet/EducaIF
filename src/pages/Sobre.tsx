@@ -1,11 +1,13 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { api } from '../api'
+import type { Curso } from '../api'
+import { useUsuario } from '../components/UsuarioContexto'
 import { FaUserGraduate, FaBookOpen, FaChalkboardTeacher, FaSmile, FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaClock, FaInstagram, FaFacebookF, FaYoutube, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa'
 import Imagem from '../components/Imagem'
 import escola from '../assets/imagens/escola.svg'
 
-const numeros = [
+const numerosFixos = [
   { valor: '1200', texto: 'Alunos matriculados', escuro: true, icone: <FaUserGraduate /> },
   { valor: '35', texto: 'Cursos disponíveis', escuro: false, icone: <FaBookOpen /> },
   { valor: '18', texto: 'Instrutores', escuro: true, icone: <FaChalkboardTeacher /> },
@@ -29,9 +31,23 @@ const redes = [
 ]
 
 export default function Sobre() {
+  const { usuario } = useUsuario()
   const [form, setForm] = useState({ nome: '', email: '', assunto: '', mensagem: '' })
   const [enviando, setEnviando] = useState(false)
   const [aviso, setAviso] = useState({ texto: '', ok: false })
+  const [totalCursos, setTotalCursos] = useState<number | null>(null)
+
+  // numero de cursos vem do banco, para bater com o catalogo
+  useEffect(() => {
+    api<Curso[]>('/cursos').then((lista) => setTotalCursos(lista.length)).catch(() => setTotalCursos(null))
+  }, [])
+
+  // se a pessoa esta logada, ja preenche nome e e-mail
+  useEffect(() => {
+    if (usuario) setForm((f) => ({ ...f, nome: f.nome || usuario.nome, email: f.email || usuario.email }))
+  }, [usuario])
+
+  const numeros = numerosFixos.map((n) => (n.texto === 'Cursos disponíveis' && totalCursos !== null ? { ...n, valor: String(totalCursos) } : n))
 
   async function enviar(e: FormEvent) {
     e.preventDefault()
@@ -39,7 +55,7 @@ export default function Sobre() {
     try {
       await api('/contato', 'POST', form)
       setAviso({ texto: 'Mensagem enviada! Vamos responder em até 2 dias úteis.', ok: true })
-      setForm({ nome: '', email: '', assunto: '', mensagem: '' })
+      setForm({ nome: usuario?.nome || '', email: usuario?.email || '', assunto: '', mensagem: '' })
     } catch (erro) {
       setAviso({ texto: (erro as Error).message, ok: false })
     }

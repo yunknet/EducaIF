@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { FaWhatsapp, FaEnvelope, FaPhoneAlt, FaInstagram, FaFacebookF, FaYoutube, FaLinkedinIn, FaHeadset } from 'react-icons/fa'
 import logoBranca from '../assets/logo-vertical-white.png'
 import logo from '../assets/logo-horizontal-color.png'
+import { useUsuario } from './UsuarioContexto'
 
 const contatos = [
   { nome: 'WhatsApp', icone: <FaWhatsapp /> },
@@ -18,6 +19,7 @@ const redes = [
 ]
 
 export default function Rodape() {
+  const { usuario } = useUsuario()
   return (
     <footer>
       <div className="bg-secondary-active py-12 text-white">
@@ -51,8 +53,14 @@ export default function Rodape() {
             <ul className="mb-6 list-disc pl-5 text-xs">
               <li><Link to="/cursos">Cursos</Link></li>
               <li><Link to="/sobre">Sobre</Link></li>
-              <li><Link to="/login">Entrar</Link></li>
-              <li><Link to="/cadastro/aluno">Cadastre-se</Link></li>
+              {usuario ? (
+                <li><Link to="/painel">Meu painel</Link></li>
+              ) : (
+                <>
+                  <li><Link to="/login">Entrar</Link></li>
+                  <li><Link to="/cadastro/aluno">Cadastre-se</Link></li>
+                </>
+              )}
             </ul>
             <Link to="/sobre#contato" className="inline-flex items-center gap-2 rounded bg-primary px-4 py-1 text-xs text-white hover:bg-primary-hover">
               <FaHeadset /> Falar com suporte

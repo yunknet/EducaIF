@@ -95,6 +95,13 @@ app.get('/api/cursos/:slug', async (req, res) => {
     aulas: aulas.rows.filter((a) => a.modulo_id === m.id),
   }))
 
+  // instrutores que escolheram este curso no cadastro
+  const instrutores = await db.query(
+    "SELECT id, nome FROM usuarios WHERE tipo = 'instrutor' AND area = $1 ORDER BY criado_em",
+    [curso.titulo],
+  )
+  curso.instrutores = instrutores.rows
+
   const usuario = await usuarioLogado(req)
   curso.matriculado = false
   if (usuario) {
@@ -122,10 +129,15 @@ app.post('/api/cursos/:slug/matricula', async (req, res) => {
 
 // ---------- login e cadastro ----------
 
+function emailValido(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email).trim())
+}
+
 app.post('/api/cadastro', async (req, res) => {
   const { nome, email, senha, tipo, area } = req.body || {}
 
-  if (!nome || !email || !senha) return res.status(400).json({ erro: 'Preencha todos os campos' })
+  if (!String(nome || '').trim() || !email || !senha) return res.status(400).json({ erro: 'Preencha todos os campos' })
+  if (!emailValido(email)) return res.status(400).json({ erro: 'Digite um e-mail válido' })
   if (tipo !== 'aluno' && tipo !== 'instrutor') return res.status(400).json({ erro: 'Tipo de cadastro inválido' })
   if (String(senha).length < 6) return res.status(400).json({ erro: 'A senha precisa ter pelo menos 6 caracteres' })
   if (String(nome).length > 120 || String(email).length > 160 || String(area || '').length > 120) {
@@ -205,14 +217,15 @@ app.post('/api/logout', async (req, res) => {
 
 app.post('/api/contato', async (req, res) => {
   const { nome, email, assunto, mensagem } = req.body || {}
-  if (!nome || !email || !assunto || !mensagem) return res.status(400).json({ erro: 'Preencha todos os campos' })
+  if (![nome, email, assunto, mensagem].every((v) => String(v || '').trim())) return res.status(400).json({ erro: 'Preencha todos os campos' })
+  if (!emailValido(email)) return res.status(400).json({ erro: 'Digite um e-mail válido' })
   if (String(nome).length > 120 || String(email).length > 160 || String(assunto).length > 160 || String(mensagem).length > 5000) {
     return res.status(400).json({ erro: 'Algum campo ficou grande demais' })
   }
 
   await db.query(
     'INSERT INTO mensagens (nome, email, assunto, mensagem) VALUES ($1, $2, $3, $4)',
-    [nome, email, assunto, mensagem],
+    [String(nome).trim(), String(email).trim(), String(assunto).trim(), String(mensagem).trim()],
   )
   res.json({ ok: true })
 })

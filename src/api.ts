@@ -19,6 +19,7 @@ export type CursoCompleto = Curso & {
   instrutor_cargo: string
   modulos: Modulo[]
   matriculado: boolean
+  instrutores: { id: number; nome: string }[]
 }
 
 export type Usuario = {
@@ -39,6 +40,11 @@ export type CursoDoUsuario = {
   nivel: string
   total_modulos: number
   matriculado_em?: string
+}
+
+// pagina para onde ir depois do login/cadastro (so aceita caminho do proprio site)
+export function destinoSeguro(voltar: string | null) {
+  return voltar && voltar.startsWith('/') && !voltar.startsWith('//') ? voltar : '/painel'
 }
 
 // funcao para chamar a API do servidor

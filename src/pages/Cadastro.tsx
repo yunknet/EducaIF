@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { FaUserGraduate, FaChalkboardTeacher } from 'react-icons/fa'
-import { api } from '../api'
+import { api, destinoSeguro } from '../api'
 import type { Curso } from '../api'
 import { useUsuario } from '../components/UsuarioContexto'
 
@@ -10,7 +10,7 @@ type Props = { tipo: 'aluno' | 'instrutor' }
 
 const opcoes = [
   { tipo: 'aluno', titulo: 'Sou aluno', texto: 'Quero fazer cursos e acompanhar minhas aulas.', link: '/cadastro/aluno' },
-  { tipo: 'instrutor', titulo: 'Sou instrutor', texto: 'Quero criar cursos e ensinar outros alunos.', link: '/cadastro/instrutor' },
+  { tipo: 'instrutor', titulo: 'Sou instrutor', texto: 'Quero ensinar um dos cursos da EducaIF.', link: '/cadastro/instrutor' },
 ]
 
 export default function Cadastro({ tipo }: Props) {
@@ -19,8 +19,12 @@ export default function Cadastro({ tipo }: Props) {
   const [erro, setErro] = useState('')
   const [enviando, setEnviando] = useState(false)
   const [cursos, setCursos] = useState<Curso[]>([])
-  const { atualizar } = useUsuario()
+  const { usuario, carregando, atualizar } = useUsuario()
   const navegar = useNavigate()
+  const [params] = useSearchParams()
+  const voltar = params.get('voltar')
+  const destino = destinoSeguro(voltar)
+  const comVoltar = voltar ? '?voltar=' + encodeURIComponent(voltar) : ''
 
   // lista de cursos para o instrutor escolher
   useEffect(() => {
@@ -48,12 +52,15 @@ export default function Cadastro({ tipo }: Props) {
     try {
       await api('/cadastro', 'POST', { nome: form.nome, email: form.email, senha: form.senha, tipo, area: form.area })
       await atualizar()
-      navegar('/painel')
+      navegar(destino)
     } catch (erro) {
       setErro((erro as Error).message)
+      setEnviando(false)
     }
-    setEnviando(false)
   }
+
+  // quem ja esta logado nao precisa criar outra conta
+  if (!carregando && usuario && !enviando) return <Navigate to={destino} replace />
 
   return (
     <section className="bg-light py-14">
@@ -65,7 +72,7 @@ export default function Cadastro({ tipo }: Props) {
 
         <div className="mt-8 grid w-full max-w-2xl gap-4 sm:grid-cols-2">
           {opcoes.map((op) => (
-            <Link key={op.tipo} to={op.link} className={'bg-white p-6 ' + (op.tipo === tipo ? 'border-[3px] border-primary' : 'border border-gray-400')}>
+            <Link key={op.tipo} to={op.link + comVoltar}className={'bg-white p-6 ' + (op.tipo === tipo ? 'border-[3px] border-primary' : 'border border-gray-400')}>
               <div className={'mb-3 flex h-12 w-12 items-center justify-center rounded-full text-xl text-white ' + (op.tipo === tipo ? 'bg-primary' : 'bg-secondary')}>
                 {op.tipo === 'aluno' ? <FaUserGraduate /> : <FaChalkboardTeacher />}
               </div>
@@ -121,7 +128,7 @@ export default function Cadastro({ tipo }: Props) {
           </button>
           <p className="mt-4 text-center text-sm">
             Já tem conta?{' '}
-            <Link to="/login" className="font-bold underline">
+            <Link to={"/login" + comVoltar} className="font-bold underline">
               Entrar
             </Link>
           </p>

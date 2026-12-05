@@ -99,7 +99,12 @@ export default function Curso() {
                   </Link>
                 </>
               ) : curso.matriculado ? (
-                <p className="rounded-lg bg-sucess px-4 py-3 text-center text-sm font-bold text-white">Você já está matriculado</p>
+                <>
+                  <p className="rounded-lg bg-sucess px-4 py-3 text-center text-sm font-bold text-white">Você já está matriculado</p>
+                  <Link to="/painel" className="botao-borda mt-3 w-full">
+                    Ver meus cursos
+                  </Link>
+                </>
               ) : (
                 <button onClick={matricular} className="botao w-full">
                   Matricule-se
@@ -158,7 +163,7 @@ export default function Curso() {
 
       <section className="py-12">
         <div className="container-site">
-          <h2 className="mb-5 text-2xl font-bold text-titulo">Instrutor</h2>
+          <h2 className="mb-5 text-2xl font-bold text-titulo">{curso.instrutores?.length ? 'Instrutores' : 'Instrutor'}</h2>
           <div className="flex flex-wrap gap-x-12 gap-y-6">
             <div className="flex items-center gap-6">
               <img src={avatar} alt={curso.instrutor_nome} className="h-20 w-20 shrink-0 rounded-full" />
@@ -167,15 +172,15 @@ export default function Curso() {
                 <p className="text-xs">{curso.instrutor_cargo}</p>
               </div>
             </div>
-            {meuCurso && usuario && (
-              <div className="flex items-center gap-6">
-                <img src={avatar} alt={usuario.nome} className="h-20 w-20 shrink-0 rounded-full" />
+            {(curso.instrutores || []).map((instrutor) => (
+              <div key={instrutor.id} className="flex items-center gap-6">
+                <img src={avatar} alt={instrutor.nome} className="h-20 w-20 shrink-0 rounded-full" />
                 <div>
-                  <p className="font-bold text-titulo">{usuario.nome}</p>
-                  <p className="text-xs">Instrutor (você)</p>
+                  <p className="font-bold text-titulo">{instrutor.nome}</p>
+                  <p className="text-xs">{usuario?.id === instrutor.id ? 'Instrutor (você)' : 'Instrutor'}</p>
                 </div>
               </div>
-            )}
+            ))}
           </div>
         </div>
       </section>

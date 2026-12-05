@@ -83,7 +83,7 @@ export default function Painel() {
           <div className="container-site">
             <div className="mb-8 grid grid-cols-2 gap-3 md:max-w-md">
               <Numero icone={<FaBookOpen />} valor={meus.length} texto="Cursos matriculados" cor="bg-primary" />
-              <Numero icone={<FaClock />} valor={totalHoras + 'h'} texto="Horas de estudo" cor="bg-secondary" />
+              <Numero icone={<FaClock />} valor={totalHoras + 'h'} texto="Horas de curso" cor="bg-secondary" />
             </div>
 
             <h2 className="mb-5 text-2xl font-bold text-titulo">Meus cursos</h2>
@@ -104,7 +104,7 @@ export default function Painel() {
                       </p>
                       {c.matriculado_em && <p className="text-xs">Matriculado em {new Date(c.matriculado_em).toLocaleDateString('pt-BR')}</p>}
                       <Link to={'/cursos/' + c.slug} className="botao mt-auto w-full">
-                        Continuar curso
+                        Ver curso
                       </Link>
                     </div>
                   </div>

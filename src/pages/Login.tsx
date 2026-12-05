@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { api } from '../api'
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
+import { api, destinoSeguro } from '../api'
 import Imagem from '../components/Imagem'
 import estudante from '../assets/imagens/estudante.svg'
 import { useUsuario } from '../components/UsuarioContexto'
@@ -12,9 +12,11 @@ export default function Login() {
   const [erro, setErro] = useState('')
   const [enviando, setEnviando] = useState(false)
   const [esqueci, setEsqueci] = useState(false)
-  const { atualizar } = useUsuario()
+  const { usuario, carregando, atualizar } = useUsuario()
   const navegar = useNavigate()
   const [params] = useSearchParams()
+  const voltar = params.get('voltar')
+  const destino = destinoSeguro(voltar)
 
   async function entrar(e: FormEvent) {
     e.preventDefault()
@@ -23,12 +25,15 @@ export default function Login() {
     try {
       await api('/login', 'POST', { email, senha })
       await atualizar()
-      navegar(params.get('voltar') || '/painel')
+      navegar(destino)
     } catch (erro) {
       setErro((erro as Error).message)
+      setEnviando(false)
     }
-    setEnviando(false)
   }
+
+  // quem ja esta logado nao precisa ver a tela de login
+  if (!carregando && usuario && !enviando) return <Navigate to={destino} replace />
 
   return (
     <section className="bg-light py-14">
@@ -71,7 +76,7 @@ export default function Login() {
               {enviando ? 'Entrando...' : 'Entrar'}
             </button>
             <p className="text-sm font-semibold">Ainda não tem conta?</p>
-            <Link to="/cadastro/aluno" className="botao-borda w-full">
+            <Link to={'/cadastro/aluno' + (voltar ? '?voltar=' + encodeURIComponent(voltar) : '')} className="botao-borda w-full">
               Criar conta
             </Link>
           </form>
