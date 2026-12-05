@@ -50,7 +50,7 @@ export default function Cursos() {
 
   return (
     <>
-      <section className="bg-cinza py-14">
+      <section className="bg-light py-14">
         <div className="container-site text-center">
           <h1 className="text-3xl font-extrabold text-titulo md:text-4xl">Nossos Cursos</h1>
           <p className="mt-2 md:text-xl">Encontre o curso ideal para você</p>
@@ -73,14 +73,14 @@ export default function Cursos() {
             <button onClick={() => setMostrarFiltros(!mostrarFiltros)} className="botao-borda mb-3 w-full md:hidden">
               {mostrarFiltros ? 'Esconder filtros' : 'Mostrar filtros'}
             </button>
-            <div className={(mostrarFiltros ? 'block' : 'hidden') + ' bg-cinza p-5 md:block'}>
+            <div className={(mostrarFiltros ? 'block' : 'hidden') + ' bg-white p-5 md:block'}>
               <h2 className="mb-4 text-lg font-bold text-titulo">Filtros</h2>
               {grupos.map((grupo) => (
                 <div key={grupo.campo} className="mb-5">
                   <h3 className="mb-2 text-sm font-bold text-titulo">{grupo.nome}</h3>
                   {grupo.opcoes.map(([valor, rotulo]) => (
                     <label key={valor} className="mb-1 flex cursor-pointer items-center gap-2 text-sm">
-                      <input type="checkbox" checked={filtros[grupo.campo].includes(valor)} onChange={() => marcar(grupo.campo, valor)} className="h-4 w-4 accent-black" />
+                      <input type="checkbox" checked={filtros[grupo.campo].includes(valor)} onChange={() => marcar(grupo.campo, valor)} className="h-4 w-4 accent-primary" />
                       {rotulo}
                     </label>
                   ))}

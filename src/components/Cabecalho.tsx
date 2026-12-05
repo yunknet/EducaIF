@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
-import logo from '../assets/logo-horizontal-black.png'
+import logo from '../assets/logo-horizontal-color.png'
 import { useUsuario } from './UsuarioContexto'
 
 const menu = [
@@ -34,7 +34,7 @@ export default function Cabecalho() {
               key={item.nome}
               to={item.link}
               end
-              className={({ isActive }) => 'text-sm font-semibold ' + (isActive ? 'underline' : '')}
+              className={({ isActive }) => 'text-sm font-semibold ' + (isActive ? "text-primary" : "hover:text-secondary")}
             >
               {item.nome}
             </NavLink>
@@ -65,7 +65,7 @@ export default function Cabecalho() {
 
         {/* menu do celular */}
         <button onClick={() => setAberto(!aberto)} className="md:hidden" aria-label="Abrir menu">
-          <div className="flex h-9 w-9 flex-col justify-center gap-1.5 rounded bg-black p-2">
+          <div className="flex h-9 w-9 flex-col justify-center gap-1.5 rounded bg-secondary p-2">
             <span className="h-0.5 w-full bg-white" />
             <span className="h-0.5 w-full bg-white" />
             <span className="h-0.5 w-full bg-white" />
@@ -75,7 +75,7 @@ export default function Cabecalho() {
 
       {aberto && (
         <div className="fixed inset-0 top-20 z-40 md:hidden" onClick={() => setAberto(false)}>
-          <div className="ml-auto h-full w-3/4 bg-texto p-8 text-white" onClick={(e) => e.stopPropagation()}>
+          <div className="ml-auto h-full w-3/4 bg-secondary-active p-8 text-white" onClick={(e) => e.stopPropagation()}>
             <ul className="flex list-disc flex-col gap-5 pl-5 text-xl font-bold">
               {menu.map((item) => (
                 <li key={item.nome}>

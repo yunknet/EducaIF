@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom'
 import logoBranca from '../assets/logo-vertical-white.png'
-import logo from '../assets/logo-horizontal-black.png'
+import logo from '../assets/logo-horizontal-color.png'
 
 export default function Rodape() {
   return (
     <footer>
-      <div className="bg-texto py-12 text-white">
+      <div className="bg-secondary-active py-12 text-white">
         <div className="container-site grid gap-10 md:grid-cols-3">
           <div>
             <img src={logoBranca} alt="EducaIF" className="mb-4 w-32" />
@@ -39,7 +39,7 @@ export default function Rodape() {
               <li><Link to="/login">Entrar</Link></li>
               <li><Link to="/cadastro/aluno">Cadastre-se</Link></li>
             </ul>
-            <Link to="/sobre#contato" className="inline-flex items-center gap-2 rounded bg-light px-4 py-1 text-xs text-black">
+            <Link to="/sobre#contato" className="inline-flex items-center gap-2 rounded bg-primary px-4 py-1 text-xs text-white hover:bg-primary-hover">
               ★ Falar com suporte
             </Link>
           </div>
@@ -47,7 +47,7 @@ export default function Rodape() {
       </div>
 
       <div className="flex flex-col items-center gap-1 bg-light py-4">
-        <img src={logo} alt="EducaIF" className="h-6" />
+        <img src={logo} alt="EducaIF" className="h-8" />
         <p className="text-[10px]">Todos os direitos reservados</p>
       </div>
     </footer>

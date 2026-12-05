@@ -46,7 +46,7 @@ export default function Cadastro({ tipo }: Props) {
   }
 
   return (
-    <section className="bg-cinza py-14">
+    <section className="bg-light py-14">
       <div className="container-site flex flex-col items-center">
         <h1 className="text-center text-3xl font-extrabold text-titulo md:text-4xl">
           {tipo === 'aluno' ? 'Cadastro de aluno' : 'Cadastro de instrutor'}
@@ -55,8 +55,8 @@ export default function Cadastro({ tipo }: Props) {
 
         <div className="mt-8 grid w-full max-w-2xl gap-4 sm:grid-cols-2">
           {opcoes.map((op) => (
-            <Link key={op.tipo} to={op.link} className={'bg-white p-6 ' + (op.tipo === tipo ? 'border-[3px] border-black' : 'border border-gray-400')}>
-              <div className={'mb-3 h-12 w-12 rounded-full ' + (op.tipo === tipo ? 'bg-black' : 'bg-gray-400')} />
+            <Link key={op.tipo} to={op.link} className={'bg-white p-6 ' + (op.tipo === tipo ? 'border-[3px] border-primary' : 'border border-gray-400')}>
+              <div className={'mb-3 h-12 w-12 rounded-full ' + (op.tipo === tipo ? 'bg-primary' : 'bg-secondary')} />
               <h2 className="text-xl font-bold text-titulo">{op.titulo}</h2>
               <p className="mt-1 text-sm">{op.texto}</p>
             </Link>
@@ -91,7 +91,7 @@ export default function Cadastro({ tipo }: Props) {
           </div>
 
           <label className="mt-4 flex items-center gap-2 text-xs">
-            <input type="checkbox" checked={aceito} onChange={(e) => setAceito(e.target.checked)} className="h-4 w-4 accent-black" />
+            <input type="checkbox" checked={aceito} onChange={(e) => setAceito(e.target.checked)} className="h-4 w-4 accent-primary" />
             Li e aceito os termos de uso
           </label>
 

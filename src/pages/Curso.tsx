@@ -53,7 +53,7 @@ export default function Curso() {
 
   return (
     <>
-      <section className="bg-cinza py-12">
+      <section className="bg-light py-12">
         <div className="container-site grid items-center gap-8 md:grid-cols-[1fr_340px]">
           <div>
             <h1 className="text-3xl font-extrabold text-titulo md:text-4xl">{curso.titulo}</h1>
@@ -92,7 +92,7 @@ export default function Curso() {
         </div>
       </section>
 
-      <section className="bg-cinza py-12">
+      <section className="bg-light py-12">
         <div className="container-site">
           <h2 className="text-2xl font-bold text-titulo">Conteúdo do curso</h2>
           <p className="mb-5 mt-1 text-sm">
@@ -100,7 +100,7 @@ export default function Curso() {
           </p>
           <div className="flex flex-col gap-3">
             {curso.modulos.map((modulo) => (
-              <div key={modulo.id} className="border border-gray-500 bg-white">
+              <div key={modulo.id} className="border border-secondary bg-white">
                 <button onClick={() => setAberto(aberto === modulo.id ? null : modulo.id)} className="flex w-full items-center justify-between px-5 py-4 text-left">
                   <span className="font-bold text-titulo">
                     Módulo {modulo.ordem} - {modulo.titulo}
@@ -126,7 +126,7 @@ export default function Curso() {
         <div className="container-site">
           <h2 className="mb-5 text-2xl font-bold text-titulo">Instrutor</h2>
           <div className="flex items-center gap-6">
-            <div className="h-20 w-20 shrink-0 rounded-full bg-gray-400" />
+            <div className="h-20 w-20 shrink-0 rounded-full bg-secondary" />
             <div>
               <p className="font-bold text-titulo">{curso.instrutor_nome}</p>
               <p className="text-xs">{curso.instrutor_cargo}</p>

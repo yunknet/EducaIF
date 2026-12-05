@@ -9,7 +9,7 @@ export default function Painel() {
   if (!usuario) return <Navigate to="/login" />
 
   return (
-    <section className="bg-cinza py-14">
+    <section className="bg-light py-14">
       <div className="container-site">
         <h1 className="text-3xl font-extrabold text-titulo">Olá, {usuario.nome}!</h1>
         <p className="mt-2">

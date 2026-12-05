@@ -57,15 +57,15 @@ export default function Home() {
               {atual.botao}
             </Link>
           </div>
-          <button onClick={voltar} className="absolute left-2 z-10 bg-black px-2 py-3 text-2xl text-white md:left-4" aria-label="Anterior">
+          <button onClick={voltar} className="absolute left-2 z-10 bg-secondary px-2 py-3 text-2xl text-white md:left-4" aria-label="Anterior">
             ‹
           </button>
-          <button onClick={avancar} className="absolute right-2 z-10 bg-black px-2 py-3 text-2xl text-white md:right-4" aria-label="Próximo">
+          <button onClick={avancar} className="absolute right-2 z-10 bg-secondary px-2 py-3 text-2xl text-white md:right-4" aria-label="Próximo">
             ›
           </button>
           <div className="absolute bottom-4 z-10 flex gap-3">
             {slides.map((_, i) => (
-              <button key={i} onClick={() => setSlide(i)} className={'h-1 w-10 ' + (i === slide ? 'bg-gray-500' : 'bg-black')} aria-label={'Slide ' + (i + 1)} />
+              <button key={i} onClick={() => setSlide(i)} className={'h-1 w-10 ' + (i === slide ? 'bg-primary' : 'bg-secondary')} aria-label={'Slide ' + (i + 1)} />
             ))}
           </div>
         </div>
@@ -80,8 +80,8 @@ export default function Home() {
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
             {informacoes.map((info) => (
-              <div key={info.titulo} className="flex items-center gap-3 bg-cinza p-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-black text-2xl text-white">★</span>
+              <div key={info.titulo} className="flex items-center gap-3 bg-white p-4">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary text-2xl text-white">★</span>
                 <div>
                   <h3 className="font-bold text-titulo">{info.titulo}</h3>
                   <p className="text-xs">{info.texto}</p>
@@ -102,14 +102,14 @@ export default function Home() {
             </p>
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
-            <div className="rounded-lg bg-texto p-5 text-white">
+            <div className="rounded-lg bg-secondary p-5 text-white">
               <div className="flex items-center justify-between text-4xl font-bold">
                 20 <span>★</span>
               </div>
               <p className="mt-3 text-sm">Salas ativas disponíveis para diversos estilos de aula, dinâmicas e apresentações de trabalho.</p>
             </div>
-            <div className="rounded-lg bg-cinza p-5">
-              <div className="flex items-center justify-between text-4xl font-bold text-titulo">
+            <div className="rounded-lg bg-primary p-5 text-white">
+              <div className="flex items-center justify-between text-4xl font-bold">
                 6 <span>★</span>
               </div>
               <p className="mt-3 text-sm">Laboratórios de informática com internet para quem não tem computador em casa.</p>
@@ -141,7 +141,7 @@ export default function Home() {
           <h2 className="mb-8 text-center text-2xl font-bold text-titulo md:text-3xl">Perguntas Frequentes</h2>
           <div className="flex flex-col gap-2">
             {perguntas.map((item, i) => (
-              <div key={item.pergunta} className="border border-gray-500 bg-light">
+              <div key={item.pergunta} className="border border-secondary bg-white">
                 <button onClick={() => setAberta(aberta === i ? null : i)} className="flex w-full items-center justify-between px-6 py-4 text-left md:px-12">
                   <span className="font-bold text-titulo md:text-xl">{item.pergunta}</span>
                   <span className={'text-2xl transition ' + (aberta === i ? 'rotate-180' : '')}>⌄</span>

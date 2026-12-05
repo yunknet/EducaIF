@@ -54,12 +54,12 @@ export default function Sobre() {
         </div>
       </section>
 
-      <section className="bg-cinza py-14">
+      <section className="bg-light py-14">
         <div className="container-site">
           <h2 className="mb-8 text-center text-2xl font-bold text-titulo md:text-3xl">Nossos números</h2>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {numeros.map((n) => (
-              <div key={n.texto} className={'p-5 text-white ' + (n.escuro ? 'bg-black' : 'bg-gray-500')}>
+              <div key={n.texto} className={'p-5 text-white ' + (n.escuro ? 'bg-secondary' : 'bg-primary')}>
                 <p className="text-3xl font-bold md:text-5xl">{n.valor}</p>
                 <p className="mt-1 text-xs font-bold md:text-sm">{n.texto}</p>
               </div>
@@ -96,7 +96,7 @@ export default function Sobre() {
               Mensagem
               <textarea required rows={4} value={form.mensagem} onChange={(e) => mudar('mensagem', e.target.value)} placeholder="Escreva sua mensagem" className="campo mt-1 font-normal" />
             </label>
-            {aviso.texto && <p className={'text-sm ' + (aviso.ok ? 'text-green-700' : 'text-danger')}>{aviso.texto}</p>}
+            {aviso.texto && <p className={'text-sm ' + (aviso.ok ? 'text-sucess' : 'text-danger')}>{aviso.texto}</p>}
             <button disabled={enviando} className="botao">
               {enviando ? 'Enviando...' : 'Enviar mensagem'}
             </button>

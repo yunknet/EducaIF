@@ -126,12 +126,15 @@ app.post('/api/cadastro', async (req, res) => {
   if (!nome || !email || !senha) return res.status(400).json({ erro: 'Preencha todos os campos' })
   if (tipo !== 'aluno' && tipo !== 'instrutor') return res.status(400).json({ erro: 'Tipo de cadastro inválido' })
   if (String(senha).length < 6) return res.status(400).json({ erro: 'A senha precisa ter pelo menos 6 caracteres' })
+  if (String(nome).length > 120 || String(email).length > 160 || String(area || '').length > 120) {
+    return res.status(400).json({ erro: 'Algum campo ficou grande demais' })
+  }
 
   const emailLimpo = String(email).trim().toLowerCase()
   const existe = await db.query('SELECT 1 FROM usuarios WHERE email = $1', [emailLimpo])
   if (existe.rowCount > 0) return res.status(400).json({ erro: 'Esse e-mail já está cadastrado' })
 
-  const hash = await gerarHash(senha)
+  const hash = await gerarHash(String(senha))
   const { rows } = await db.query(
     'INSERT INTO usuarios (nome, email, senha, tipo, area) VALUES ($1, $2, $3, $4, $5) RETURNING id, nome, email, tipo',
     [String(nome).trim(), emailLimpo, hash, tipo, tipo === 'instrutor' ? area || null : null],
@@ -147,7 +150,7 @@ app.post('/api/login', async (req, res) => {
 
   const { rows } = await db.query('SELECT * FROM usuarios WHERE email = $1', [String(email).trim().toLowerCase()])
   const usuario = rows[0]
-  if (!usuario || !(await conferirSenha(senha, usuario.senha))) {
+  if (!usuario || !(await conferirSenha(String(senha), usuario.senha))) {
     return res.status(401).json({ erro: 'E-mail ou senha incorretos' })
   }
 
@@ -179,6 +182,9 @@ app.post('/api/logout', async (req, res) => {
 app.post('/api/contato', async (req, res) => {
   const { nome, email, assunto, mensagem } = req.body || {}
   if (!nome || !email || !assunto || !mensagem) return res.status(400).json({ erro: 'Preencha todos os campos' })
+  if (String(nome).length > 120 || String(email).length > 160 || String(assunto).length > 160 || String(mensagem).length > 5000) {
+    return res.status(400).json({ erro: 'Algum campo ficou grande demais' })
+  }
 
   await db.query(
     'INSERT INTO mensagens (nome, email, assunto, mensagem) VALUES ($1, $2, $3, $4)',
@@ -196,6 +202,9 @@ app.get('/{*qualquer}', (req, res) => {
 })
 
 app.use((erro, req, res, next) => {
+  if (erro.type === 'entity.parse.failed') {
+    return res.status(400).json({ erro: 'Dados inválidos' })
+  }
   console.error(erro)
   res.status(500).json({ erro: 'Erro no servidor' })
 })

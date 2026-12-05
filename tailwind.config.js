@@ -12,6 +12,8 @@ export default {
         'primary-hover': '#FC9C44',
         'primary-active': '#E86E00',
         secondary: '#0F6CBF',
+        'secondary-hover': '#2B7FCB',
+        'secondary-active': '#0A4A8A',
         danger: '#CF090D',
         sucess: '#09CF24',
         alert: '#FFCC00',

@@ -30,7 +30,7 @@ export default function Login() {
   }
 
   return (
-    <section className="bg-cinza py-14">
+    <section className="bg-light py-14">
       <div className="container-site grid items-center gap-10 md:grid-cols-2">
         <div className="hidden md:block">
           <h1 className="text-4xl font-extrabold text-titulo">Bem-vindo de volta!</h1>

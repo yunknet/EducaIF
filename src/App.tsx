@@ -29,8 +29,9 @@ export default function App() {
   return (
     <UsuarioProvider>
       <Rolagem />
+      <div className="flex min-h-screen flex-col">
       <Cabecalho />
-      <main>
+      <main className="flex-1">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/cursos" element={<Cursos />} />
@@ -44,6 +45,7 @@ export default function App() {
         </Routes>
       </main>
       <Rodape />
+      </div>
     </UsuarioProvider>
   )
 }
