@@ -201,6 +201,18 @@ app.get('/api/eu', async (req, res) => {
       [usuario.area],
     )
     ensina = r.rows[0] || null
+
+    // alunos matriculados no curso dele
+    if (ensina) {
+      const alunos = await db.query(
+        `SELECT u.nome, m.criado_em AS matriculado_em FROM matriculas m
+         JOIN usuarios u ON u.id = m.usuario_id
+         JOIN cursos c ON c.id = m.curso_id
+         WHERE c.slug = $1 ORDER BY m.criado_em DESC`,
+        [ensina.slug],
+      )
+      ensina.lista_alunos = alunos.rows
+    }
   }
 
   res.json({ ...usuario, cursos: rows, ensina })

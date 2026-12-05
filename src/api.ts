@@ -30,7 +30,7 @@ export type Usuario = {
   area?: string | null
   criado_em?: string
   cursos?: CursoDoUsuario[]
-  ensina?: (CursoDoUsuario & { alunos: number }) | null
+  ensina?: (CursoDoUsuario & { alunos: number; lista_alunos: { nome: string; matriculado_em: string }[] }) | null
 }
 
 export type CursoDoUsuario = {

@@ -76,6 +76,27 @@ export default function Painel() {
             ) : (
               <p className="bg-white p-6 text-sm">Nenhum curso escolhido ainda.</p>
             )}
+
+            {usuario.ensina && (
+              <>
+                <h2 className="mb-5 mt-10 text-2xl font-bold text-titulo">Alunos matriculados no curso</h2>
+                {usuario.ensina.lista_alunos.length > 0 ? (
+                  <div className="bg-white">
+                    {usuario.ensina.lista_alunos.map((aluno, i) => (
+                      <div key={i} className="flex items-center gap-4 border-b border-light px-5 py-3 last:border-b-0">
+                        <img src={avatar} alt="" className="h-10 w-10 shrink-0 rounded-full" />
+                        <p className="flex-1 font-bold text-titulo">{aluno.nome}</p>
+                        <p className="flex items-center gap-1 text-xs">
+                          <FaCalendarAlt className="text-secondary" /> Desde {new Date(aluno.matriculado_em).toLocaleDateString('pt-BR')}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="bg-white p-6 text-sm">Ainda não tem nenhum aluno matriculado neste curso.</p>
+                )}
+              </>
+            )}
           </div>
         </section>
       ) : (
