@@ -1,0 +1,16 @@
+services:
+  banco:
+    image: postgres:16
+    container_name: educaif-banco
+    environment:
+      POSTGRES_USER: educaif
+      POSTGRES_PASSWORD: educaif123
+      POSTGRES_DB: educaif
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados:/var/lib/postgresql/data
+      - ./server/banco.sql:/docker-entrypoint-initdb.d/banco.sql
+
+volumes:
+  dados:
