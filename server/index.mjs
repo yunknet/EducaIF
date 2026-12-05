@@ -2,6 +2,7 @@ import express from 'express'
 import path from 'node:path'
 import { db } from './db.mjs'
 import { gerarHash, conferirSenha, hashToken, novoToken } from './senha.mjs'
+import { iniciarBanco } from './iniciar-banco.mjs'
 
 const app = express()
 app.use(express.json())
@@ -230,6 +231,8 @@ app.use((erro, req, res, next) => {
   console.error(erro)
   res.status(500).json({ erro: 'Erro no servidor' })
 })
+
+await iniciarBanco()
 
 const porta = process.env.PORT || 3001
 app.listen(porta, () => {
