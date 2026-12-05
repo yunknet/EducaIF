@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api } from '../api'
 import type { CursoCompleto } from '../api'
-import { FaClock, FaSignal, FaAward, FaLayerGroup, FaPlayCircle, FaCheckCircle } from 'react-icons/fa'
+import { FaClock, FaSignal, FaAward, FaLayerGroup, FaPlayCircle, FaCheckCircle, FaChalkboardTeacher } from 'react-icons/fa'
 import Imagem from '../components/Imagem'
 import { imagemDoCurso } from '../imagens'
 import avatar from '../assets/imagens/avatar.svg'
@@ -53,6 +53,8 @@ export default function Curso() {
   if (!curso) return <p className="container-site py-20">Carregando...</p>
 
   const totalAulas = curso.modulos.reduce((soma, m) => soma + m.aulas.length, 0)
+  const ehInstrutor = usuario?.tipo === 'instrutor'
+  const meuCurso = ehInstrutor && usuario?.area === curso.titulo
 
   return (
     <>
@@ -80,7 +82,23 @@ export default function Curso() {
             <Imagem src={imagemDoCurso(curso.slug)} alt={curso.titulo} className="h-44" />
             <div className="p-5">
               <p className="mb-3 text-2xl font-bold text-titulo">{curso.gratuito ? 'Gratuito' : 'Pago'}</p>
-              {curso.matriculado ? (
+              {meuCurso ? (
+                <>
+                  <p className="flex items-center justify-center gap-2 rounded-lg bg-secondary px-4 py-3 text-center text-sm font-bold text-white">
+                    <FaChalkboardTeacher /> Você é o instrutor deste curso
+                  </p>
+                  <Link to="/painel" className="botao-borda mt-3 w-full">
+                    Ver meu painel
+                  </Link>
+                </>
+              ) : ehInstrutor ? (
+                <>
+                  <p className="text-sm">Você entrou com uma conta de instrutor. A matrícula nos cursos é só para alunos.</p>
+                  <Link to="/painel" className="botao-borda mt-3 w-full">
+                    Ver meu painel
+                  </Link>
+                </>
+              ) : curso.matriculado ? (
                 <p className="rounded-lg bg-sucess px-4 py-3 text-center text-sm font-bold text-white">Você já está matriculado</p>
               ) : (
                 <button onClick={matricular} className="botao w-full">
@@ -141,12 +159,23 @@ export default function Curso() {
       <section className="py-12">
         <div className="container-site">
           <h2 className="mb-5 text-2xl font-bold text-titulo">Instrutor</h2>
-          <div className="flex items-center gap-6">
-            <img src={avatar} alt={curso.instrutor_nome} className="h-20 w-20 shrink-0 rounded-full" />
-            <div>
-              <p className="font-bold text-titulo">{curso.instrutor_nome}</p>
-              <p className="text-xs">{curso.instrutor_cargo}</p>
+          <div className="flex flex-wrap gap-x-12 gap-y-6">
+            <div className="flex items-center gap-6">
+              <img src={avatar} alt={curso.instrutor_nome} className="h-20 w-20 shrink-0 rounded-full" />
+              <div>
+                <p className="font-bold text-titulo">{curso.instrutor_nome}</p>
+                <p className="text-xs">{curso.instrutor_cargo}</p>
+              </div>
             </div>
+            {meuCurso && usuario && (
+              <div className="flex items-center gap-6">
+                <img src={avatar} alt={usuario.nome} className="h-20 w-20 shrink-0 rounded-full" />
+                <div>
+                  <p className="font-bold text-titulo">{usuario.nome}</p>
+                  <p className="text-xs">Instrutor (você)</p>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>

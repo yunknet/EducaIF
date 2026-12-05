@@ -108,6 +108,7 @@ app.get('/api/cursos/:slug', async (req, res) => {
 app.post('/api/cursos/:slug/matricula', async (req, res) => {
   const usuario = await usuarioLogado(req)
   if (!usuario) return res.status(401).json({ erro: 'Faça login para se matricular' })
+  if (usuario.tipo !== 'aluno') return res.status(403).json({ erro: 'Só alunos podem se matricular' })
 
   const { rows } = await db.query('SELECT id FROM cursos WHERE slug = $1', [req.params.slug])
   if (!rows[0]) return res.status(404).json({ erro: 'Curso não encontrado' })
